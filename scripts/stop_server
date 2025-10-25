@@ -1,0 +1,6 @@
+#!/bin/bash
+# Detiene el servicio del servidor web si está en ejecución
+isExistApp=`pgrep httpd`
+if [[ -n  $isExistApp ]]; then
+    service httpd stop        
+fi

@@ -1,0 +1,23 @@
+version: 0.0
+os: linux
+files:
+ # Especifica los archivos que se van a desplegar y sus destinos
+  - source: /index.html
+    destination: /var/www/html/
+  # Indica las acciones a realizar en diferentes etapas del despliegue
+hooks:
+  # Acciones a realizar antes de la instalación
+  BeforeInstall:
+    - location: scripts/install_dependencies
+      timeout: 300
+      runas: root
+  # Acciones a realizar al parar el servicio
+  ApplicationStop:
+    - location: scripts/stop_server
+      timeout: 300
+      runas: root
+  # Acciones a realizar al iniciar el servicio
+  ApplicationStart:
+    - location: scripts/start_server
+      timeout: 300
+      runas: root
